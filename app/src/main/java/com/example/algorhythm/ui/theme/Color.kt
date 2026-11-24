@@ -8,6 +8,7 @@ val Pink80 = Color(0xFFEFB8C8)
 
 val AlgoPurple = Color(0xFF4A4459)
 
+val AlgoLightPurple = Color(0xFFE8DEF8)
 val AlgoOrange = Color(0xFFF29762)
 val Purple40 = Color(0xFF6650a4)
 val PurpleGrey40 = Color(0xFF625b71)

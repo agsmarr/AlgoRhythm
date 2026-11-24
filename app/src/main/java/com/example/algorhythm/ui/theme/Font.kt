@@ -7,3 +7,6 @@ import com.example.algorhythm.R
 val IrishGrover = FontFamily(
     Font(R.font.irishgrover_regular)
 )
+val JockeyOne = FontFamily(
+    Font(R.font.jockeyone_regular)
+)
