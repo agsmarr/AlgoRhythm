@@ -25,10 +25,10 @@ import com.example.algorhythm.ui.theme.IrishGrover
 import com.example.algorhythm.ui.theme.JockeyOne
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(onSongSelect: () -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Header()
-        ButtonInterface()
+        ButtonInterface(onGoSongSelect = onSongSelect)
     }
 }
 //App Header
@@ -52,7 +52,7 @@ fun Header() {
 }
 //Button Interface
 @Composable
-fun ButtonInterface() {
+fun ButtonInterface(onGoSongSelect: () -> Unit) {
     Column (
         modifier = Modifier
             .padding(0.dp, 50.dp)
@@ -84,7 +84,7 @@ fun ButtonInterface() {
             )
         }
         FilledTonalButton(
-            onClick = {},
+            onClick = onGoSongSelect,
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.filledTonalButtonColors(containerColor = AlgoLightPurple),
             modifier = Modifier

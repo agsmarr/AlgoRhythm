@@ -10,3 +10,6 @@ val IrishGrover = FontFamily(
 val JockeyOne = FontFamily(
     Font(R.font.jockeyone_regular)
 )
+val PaytoneOne = FontFamily(
+    Font(R.font.paytoneone_regular)
+)
