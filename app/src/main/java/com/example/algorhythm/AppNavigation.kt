@@ -10,7 +10,13 @@ fun AppNavigation() {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = "home") {
         composable("home") {
-            HomeScreen(onSongSelect = {navController.navigate("songSelect")})
+            HomeScreen(
+                onSongSelect = { navController.navigate("songSelect") },
+                onCameraTest = { navController.navigate("cameraTest") }
+            )
+        }
+        composable("cameraTest") {
+            CameraTestScreen(onBack = { navController.popBackStack() })
         }
         composable("songSelect") {
             SongSelection()

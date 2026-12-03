@@ -1,6 +1,8 @@
 package com.example.algorhythm
 import android.R.attr.onClick
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,10 +27,16 @@ import com.example.algorhythm.ui.theme.IrishGrover
 import com.example.algorhythm.ui.theme.JockeyOne
 
 @Composable
-fun HomeScreen(onSongSelect: () -> Unit) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+fun HomeScreen(onSongSelect: () -> Unit, onCameraTest: () -> Unit) {
+    Column(
+        modifier = Modifier.verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Header()
         ButtonInterface(onGoSongSelect = onSongSelect)
+        FilledTonalButton(onClick = onCameraTest, modifier = Modifier.padding(bottom = 20.dp)) {
+            Text("Camera Test")
+        }
     }
 }
 //App Header
