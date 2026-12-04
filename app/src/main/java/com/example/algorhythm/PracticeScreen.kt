@@ -3,10 +3,13 @@ package com.example.algorhythm
 import android.graphics.drawable.Icon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -22,7 +25,10 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -37,17 +43,32 @@ import com.example.algorhythm.ui.theme.AlgoLightPurple
 import com.example.algorhythm.ui.theme.AlgoOrange
 import com.example.algorhythm.ui.theme.AlgoPurple
 import com.example.algorhythm.ui.theme.JockeyOne
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Alignment
 
-var songStarting = false
+val chordArray: Array<String> = arrayOf("G", "D", "G", "G", "D", "G", "G","D", "G", "D", "G")
+
 @Composable
 fun PracticeScreen(newNav: NavController) {
+    var songStarting by remember { mutableStateOf(false) }
+    var startTimeDone by remember { mutableStateOf(false) }
+    var currentChord by remember { mutableIntStateOf(0) }
+
     if (!songStarting) {
-        BeginHeader(newNav)
+        BeginHeader(newNav,
+            onStartSong = { songStarting = true })
     }
+    StartSong(songStarting, onTimerDone = { startTimeDone = true })
+    DisplayChords(startTimeDone,
+        currentChord,
+        onChordChange = { currentChord = it })
+    ProgressBar(startTimeDone, currentChord)
 }
 
 @Composable
-fun BeginHeader(newNav: NavController) {
+fun BeginHeader(newNav: NavController, onStartSong: () -> Unit) {
     Row(modifier = Modifier
         .padding(20.dp, 40.dp)
         .clip(RoundedCornerShape(16.dp))
@@ -101,7 +122,7 @@ fun BeginHeader(newNav: NavController) {
             Row(modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly) {
                 BackHomeButton(newNav)
-                StartSongButton()
+                StartSongButton(onStartSong)
             }
         }
     }
@@ -132,9 +153,9 @@ fun BackHomeButton(newNav: NavController) {
     }
 }
 @Composable
-fun StartSongButton() {
+fun StartSongButton(onStartSong: () -> Unit) {
     Row() {
-        Button(onClick = {songStarting = true},
+        Button(onClick = onStartSong,
             modifier = Modifier
                 .width(100.dp)
                 .height(40.dp),
@@ -147,3 +168,97 @@ fun StartSongButton() {
         }
     }
 }
+
+@Composable
+fun StartSong(songStarting: Boolean, onTimerDone: () -> Unit) {
+    var countdown by remember { mutableIntStateOf(3)}
+    if (songStarting) {
+        LaunchedEffect(songStarting) {
+                var i = 3
+                while (i > 0) {
+                    countdown = i
+                    delay(1000)
+                    i--
+                }
+            countdown = 0
+            onTimerDone()
+        }
+        if (countdown > 0) {
+        Box(
+            modifier =
+                Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "Starting in ${countdown.toString()}",
+                fontSize = 80.sp,
+                fontFamily = JockeyOne,
+                color = AlgoOrange
+            )
+        }
+        }
+    }
+}
+
+@Composable
+fun ProgressBar(startTimeDone: Boolean, num: Int) {
+    val progress = ((num + 1).toFloat() / chordArray.size).coerceIn(0f, 1f)
+
+    if (startTimeDone) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 50.dp),
+            contentAlignment = Alignment.Center
+        ) {
+                Box(
+                    modifier = Modifier
+                        .width(350.dp)
+                        .height(50.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(AlgoPurple)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(progress)
+                            .fillMaxHeight()
+                            .background(AlgoOrange)
+                    ) {}
+                }
+
+            }
+        }
+}
+@Composable
+fun DisplayChords(startTimeDone: Boolean, currChord: Int, onChordChange: (Int) -> Unit) {
+        LaunchedEffect(startTimeDone) {
+            for (i in chordArray.indices) {
+                onChordChange(i)
+                delay(5000)
+            }
+        }
+        if (currChord < chordArray.size && startTimeDone) {
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(
+                    modifier = Modifier
+                        .width(200.dp)
+                        .padding(top = 125.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .height(75.dp)
+                        .background(AlgoOrange),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "Play ${chordArray[currChord]}",
+                        fontSize = 40.sp,
+                        color = AlgoPurple,
+                        fontFamily = JockeyOne
+                    )
+                }
+            }
+        }
+    }
