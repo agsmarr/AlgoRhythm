@@ -1,6 +1,7 @@
 package com.example.algorhythm
 
 import android.graphics.drawable.Icon
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,6 +48,8 @@ import kotlinx.coroutines.delay
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 
 val chordArray: Array<String> = arrayOf("G", "D", "G", "G", "D", "G", "G","D", "G", "D", "G")
 
@@ -260,5 +263,35 @@ fun DisplayChords(startTimeDone: Boolean, currChord: Int, onChordChange: (Int) -
                     )
                 }
             }
+            Box(modifier = Modifier
+                .fillMaxSize(),
+                contentAlignment = Alignment.BottomStart) {
+                Box(modifier = Modifier
+                    .padding(start = 20.dp, bottom = 20.dp)
+                    .width(175.dp)
+                    .height(250.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(AlgoOrange),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (chordArray[currChord] == "G") {
+                        Image(
+                            painterResource(id = R.drawable.g_chord),
+                            contentDescription = "G Chord",
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Fit
+                        )
+                    }
+                    if (chordArray[currChord] == "D") {
+                        Image(
+                            painterResource(id = R.drawable.d_chord),
+                            contentDescription = "D Chord",
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Fit
+                        )
+                    }
+                }
+            }
+
         }
     }
