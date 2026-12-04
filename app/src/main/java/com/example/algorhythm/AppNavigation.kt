@@ -13,8 +13,10 @@ fun AppNavigation() {
             HomeScreen(onSongSelect = {navController.navigate("songSelect")})
         }
         composable("songSelect") {
-            SongSelection()
-            //Nav to home & to song playing
+            SongSelection(navController)
+        }
+        composable("practiceScreen") {
+            PracticeScreen(navController)
         }
     }
 }

@@ -1,6 +1,7 @@
 package com.example.algorhythm
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,6 +30,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import com.example.algorhythm.ui.theme.AlgoDarkPurple
 import com.example.algorhythm.ui.theme.AlgoLightPurple
 import com.example.algorhythm.ui.theme.AlgoOrange
 import com.example.algorhythm.ui.theme.AlgoPurple
@@ -52,11 +55,11 @@ val songArray: Array<Song> = arrayOf(
     Song(false, "Bags", "Clairo", true),
     )
 @Composable
-fun SongSelection() {
+fun SongSelection(newNav: NavController) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Header()
         SongHeader()
-        SongList()
+        SongList(newNav)
     }
 }
 
@@ -78,7 +81,7 @@ fun SongHeader() {
 }
 
 @Composable
-fun SongList() {
+fun SongList(newNav: NavController) {
     val scrollState = rememberScrollState()
     Box(modifier = Modifier
         .padding(20.dp, 16.dp)) {
@@ -103,7 +106,9 @@ fun SongList() {
                                 .clip(RoundedCornerShape(16.dp))
                                 .background(color)
                                 .height(150.dp)
-                                .padding(20.dp, 20.dp),
+                                .padding(20.dp, 20.dp)
+                                .clickable(enabled = !it.locked) {
+                                    newNav.navigate("practiceScreen") },
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(imageVector = Icons.Default.Stars,
@@ -114,8 +119,8 @@ fun SongList() {
                             Spacer(modifier = Modifier.width(20.dp))
 
                             Column() {
-                                Text(it.name, fontSize = 28.sp, fontFamily = PaytoneOne)
-                                Text(it.artist, fontSize = 18.sp, fontFamily = PaytoneOne)
+                                Text(it.name, fontSize = 28.sp, fontFamily = PaytoneOne, color = AlgoDarkPurple)
+                                Text(it.artist, fontSize = 18.sp, fontFamily = PaytoneOne, color = AlgoDarkPurple)
                             }
 
                             Spacer(modifier = Modifier.width(35.dp))
