@@ -63,22 +63,22 @@ fun ChordPractice(newNav: NavController, chord: String) {
                         contentScale = ContentScale.Fit
                     )
                 }//end to a
-//                if (chord == "D"){
-//                    Image(
-//                        painterResource(id = R.drawable.d_chord),
-//                        contentDescription = "D Chord",
-//                        modifier = Modifier.fillMaxSize(),
-//                        contentScale = ContentScale.Fit
-//                    )
-//                }//end to d
-//                if (chord == "G"){
-//                    Image(
-//                        painterResource(id = R.drawable.g_chord),
-//                        contentDescription = "G Chord",
-//                        modifier = Modifier.fillMaxSize(),
-//                        contentScale = ContentScale.Fit
-//                    )
-//                }//end to g
+                if (chord == "D"){
+                    Image(
+                        painterResource(id = R.drawable.d_chord),
+                        contentDescription = "D Chord",
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Fit
+                    )
+                }//end to d
+                if (chord == "G"){
+                    Image(
+                        painterResource(id = R.drawable.g_chord),
+                        contentDescription = "G Chord",
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Fit
+                    )
+                }//end to g
             }//end to inner box
         }//end to outer box
     }//end to col
