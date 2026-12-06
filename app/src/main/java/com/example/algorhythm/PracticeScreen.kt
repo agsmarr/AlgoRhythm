@@ -272,13 +272,15 @@ fun DisplayChords(startTimeDone: Boolean, currChord: Int, onChordChange: (Int) -
             onSongDone() //tell PracticeScreen the song is over so it can show feedback
         }
         if (currChord < chordArray.size && startTimeDone) {
+            //"Play X" sits top-left and the chord chart top-right, so the camera/guitar below is clear
             Box(
                 modifier = Modifier.fillMaxWidth(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.TopStart
             ) {
                 Row(
                     modifier = Modifier
-                        .width(200.dp)
+                        .padding(start = 20.dp)
+                        .width(170.dp)
                         .padding(top = 125.dp)
                         .clip(RoundedCornerShape(16.dp))
                         .height(75.dp)
@@ -296,11 +298,11 @@ fun DisplayChords(startTimeDone: Boolean, currChord: Int, onChordChange: (Int) -
             }
             Box(modifier = Modifier
                 .fillMaxSize(),
-                contentAlignment = Alignment.BottomStart) {
+                contentAlignment = Alignment.TopEnd) {
                 Box(modifier = Modifier
-                    .padding(start = 20.dp, bottom = 20.dp)
-                    .width(175.dp)
-                    .height(250.dp)
+                    .padding(top = 115.dp, end = 20.dp)
+                    .width(130.dp)
+                    .height(185.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(AlgoOrange),
                     contentAlignment = Alignment.Center
