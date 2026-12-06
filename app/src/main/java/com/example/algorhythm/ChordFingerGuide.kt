@@ -9,6 +9,7 @@ internal fun chordFingerDots(chord: String, region: FretboardRegion): List<Finge
         "Em" -> listOf(FrettedString(5, 2, 2), FrettedString(4, 2, 3))
         "Am" -> listOf(FrettedString(4, 2, 2), FrettedString(3, 2, 3), FrettedString(2, 1, 1))
         "D" -> listOf(FrettedString(3, 2, 1), FrettedString(2, 3, 3), FrettedString(1, 2, 2))
+        "G" -> listOf(FrettedString(6, 3, 2), FrettedString(5, 2, 1), FrettedString(1, 3, 3))
         else -> return emptyList()
     }
     val ordered = region.wires

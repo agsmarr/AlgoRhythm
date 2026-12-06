@@ -27,13 +27,13 @@ import com.example.algorhythm.ui.theme.IrishGrover
 import com.example.algorhythm.ui.theme.JockeyOne
 
 @Composable
-fun HomeScreen(onSongSelect: () -> Unit, onCameraTest: () -> Unit) {
+fun HomeScreen(onSongSelect: () -> Unit, onChordSelect: () -> Unit, onCameraTest: () -> Unit) {
     Column(
         modifier = Modifier.verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Header()
-        ButtonInterface(onGoSongSelect = onSongSelect)
+        ButtonInterface(onGoSongSelect = onSongSelect, onGoChordSelect = onChordSelect)
         FilledTonalButton(onClick = onCameraTest, modifier = Modifier.padding(bottom = 20.dp)) {
             Text("Camera Test")
         }
@@ -60,7 +60,7 @@ fun Header() {
 }
 //Button Interface
 @Composable
-fun ButtonInterface(onGoSongSelect: () -> Unit) {
+fun ButtonInterface(onGoSongSelect: () -> Unit, onGoChordSelect: () -> Unit) {
     Column (
         modifier = Modifier
             .padding(0.dp, 50.dp)
@@ -70,7 +70,7 @@ fun ButtonInterface(onGoSongSelect: () -> Unit) {
 
     ){
         FilledTonalButton(
-            onClick = {},
+            onClick = onGoChordSelect,
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.filledTonalButtonColors(containerColor = AlgoLightPurple),
             modifier = Modifier

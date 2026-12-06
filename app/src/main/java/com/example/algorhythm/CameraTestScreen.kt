@@ -114,7 +114,7 @@ fun CameraTestScreen(onBack: () -> Unit) {
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        TextButton(onClick = onBack) { Text("Back") }
+        BackButton(onBack = onBack)
         Text("Camera Test", style = MaterialTheme.typography.headlineMedium)
         val video = testVideo
         if (video != null) {
@@ -341,7 +341,7 @@ private fun RecordedFretboardPreview(video: Uri, modifier: Modifier) {
 }
 
 @Composable
-private fun FrontCameraPreview(chord: String, modifier: Modifier) {
+internal fun FrontCameraPreview(chord: String, modifier: Modifier) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val previewView = remember(context) {
