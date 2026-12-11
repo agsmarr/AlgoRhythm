@@ -54,7 +54,11 @@ import androidx.compose.ui.res.painterResource
 val chordArray: Array<String> = arrayOf("G", "D", "G", "G", "D", "G", "G","D", "G", "D", "G")
 
 @Composable
-fun PracticeScreen(newNav: NavController) {
+fun PracticeScreen(newNav: NavController, songIndex: Int = 0) {
+    //Which song we're playing (index into songArray) and its chords (Songs.kt)
+    val song = songArray.getOrElse(songIndex) { songArray[0] }
+    val chart = songCharts[song.name] ?: songCharts.getValue("Hot Cross Buns")
+    val chords = chart.chords
     var songStarting by remember { mutableStateOf(false) }
     var startTimeDone by remember { mutableStateOf(false) }
     var currentChord by remember { mutableIntStateOf(0) }
@@ -65,18 +69,22 @@ fun PracticeScreen(newNav: NavController) {
     val songPlaying = startTimeDone && !songDone
 
     //Live camera behind everything (Patrick's fretboard tracking + finger dots, see SongCamera.kt)
-    SongCamera(chordArray[currentChord], Modifier.fillMaxSize())
+    SongCamera(chords[currentChord], Modifier.fillMaxSize())
 
     if (!songStarting) {
         BeginHeader(newNav,
-            onStartSong = { songStarting = true })
+            onStartSong = { songStarting = true },
+            title = song.name,
+            subtitle = song.artist)
     }
     StartSong(songStarting, onTimerDone = { startTimeDone = true })
     DisplayChords(songPlaying,
         currentChord,
         onChordChange = { currentChord = it },
-        onSongDone = { songDone = true })
-    ProgressBar(songPlaying, currentChord)
+        onSongDone = { songDone = true },
+        chords = chords,
+        millisPerChord = chart.secondsPerChord * 1000L)
+    ProgressBar(songPlaying, currentChord, chords.size)
 
     //Feedback card when the song ends (see FeedbackCard.kt)
     if (songDone) {
@@ -100,7 +108,12 @@ fun PracticeScreen(newNav: NavController) {
 }
 
 @Composable
-fun BeginHeader(newNav: NavController, onStartSong: () -> Unit) {
+fun BeginHeader(
+    newNav: NavController,
+    onStartSong: () -> Unit,
+    title: String = "Hot Cross Buns",
+    subtitle: String = "Starter Song"
+) {
     Row(modifier = Modifier
         .padding(20.dp, 40.dp)
         .clip(RoundedCornerShape(16.dp))
@@ -109,14 +122,14 @@ fun BeginHeader(newNav: NavController, onStartSong: () -> Unit) {
         .background(AlgoPurple)
     ) {
         Column() {
-            Text("Hot Cross Buns",
+            Text(title,
                 fontSize = 40.sp,
                 fontFamily = JockeyOne,
                 color = AlgoLightPurple,
                 modifier = Modifier.padding(top = 20.dp, start = 25.dp, bottom = 0.dp))
             Text(buildAnnotatedString {
                 withStyle(SpanStyle(color = Color.White)) {
-                    append("Starter Song - ")
+                    append("$subtitle - ")
                 }
                 withStyle(SpanStyle(color = AlgoOrange)) {
                     append("Beginner")
@@ -233,8 +246,8 @@ fun StartSong(songStarting: Boolean, onTimerDone: () -> Unit) {
 }
 
 @Composable
-fun ProgressBar(startTimeDone: Boolean, num: Int) {
-    val progress = ((num + 1).toFloat() / chordArray.size).coerceIn(0f, 1f)
+fun ProgressBar(startTimeDone: Boolean, num: Int, total: Int = chordArray.size) {
+    val progress = ((num + 1).toFloat() / total).coerceIn(0f, 1f)
 
     if (startTimeDone) {
         Box(
@@ -262,16 +275,23 @@ fun ProgressBar(startTimeDone: Boolean, num: Int) {
         }
 }
 @Composable
-fun DisplayChords(startTimeDone: Boolean, currChord: Int, onChordChange: (Int) -> Unit, onSongDone: () -> Unit = {}) {
+fun DisplayChords(
+    startTimeDone: Boolean,
+    currChord: Int,
+    onChordChange: (Int) -> Unit,
+    onSongDone: () -> Unit = {},
+    chords: Array<String> = chordArray,
+    millisPerChord: Long = 5000
+) {
         LaunchedEffect(startTimeDone) {
             if (!startTimeDone) return@LaunchedEffect //only run the chords once the countdown is done
-            for (i in chordArray.indices) {
+            for (i in chords.indices) {
                 onChordChange(i)
-                delay(5000)
+                delay(millisPerChord)
             }
             onSongDone() //tell PracticeScreen the song is over so it can show feedback
         }
-        if (currChord < chordArray.size && startTimeDone) {
+        if (currChord < chords.size && startTimeDone) {
             //"Play X" sits top-left and the chord chart top-right, so the camera/guitar below is clear
             Box(
                 modifier = Modifier.fillMaxWidth(),
@@ -289,7 +309,7 @@ fun DisplayChords(startTimeDone: Boolean, currChord: Int, onChordChange: (Int) -
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        "Play ${chordArray[currChord]}",
+                        "Play ${chords[currChord]}",
                         fontSize = 40.sp,
                         color = AlgoPurple,
                         fontFamily = JockeyOne
@@ -307,18 +327,11 @@ fun DisplayChords(startTimeDone: Boolean, currChord: Int, onChordChange: (Int) -
                     .background(AlgoOrange),
                     contentAlignment = Alignment.Center
                 ) {
-                    if (chordArray[currChord] == "G") {
+                    //Chart picture for the current chord (G, D, C or A, see Songs.kt)
+                    chordChartImage(chords[currChord])?.let { image ->
                         Image(
-                            painterResource(id = R.drawable.g_chord),
-                            contentDescription = "G Chord",
-                            modifier = Modifier.fillMaxSize(),
-                            contentScale = ContentScale.Fit
-                        )
-                    }
-                    if (chordArray[currChord] == "D") {
-                        Image(
-                            painterResource(id = R.drawable.d_chord),
-                            contentDescription = "D Chord",
+                            painterResource(id = image),
+                            contentDescription = "${chords[currChord]} Chord",
                             modifier = Modifier.fillMaxSize(),
                             contentScale = ContentScale.Fit
                         )

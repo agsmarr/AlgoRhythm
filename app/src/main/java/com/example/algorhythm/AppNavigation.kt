@@ -23,8 +23,12 @@ fun AppNavigation() {
         composable("songSelect") {
             SongSelection(navController)
         }
-        composable("practiceScreen") {
-            PracticeScreen(navController)
+        composable(
+            route = "practiceScreen/{song}",
+            arguments = listOf(navArgument("song") { type = NavType.IntType })
+        ) { backStackEntry ->
+            val song = backStackEntry.arguments?.getInt("song") ?: 0
+            PracticeScreen(navController, song)
         }
         composable("chordSelect") {
             ChordLibrary(navController)

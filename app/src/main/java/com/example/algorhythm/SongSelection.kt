@@ -49,6 +49,7 @@ class Song(val started: Boolean, val n: String, val a: String, val l: Boolean) {
 
 val songArray: Array<Song> = arrayOf(
     Song(false, "Hot Cross Buns","Starter Song", false),
+    Song(false, "Brown Eyed Girl", "Van Morrison", false),
     Song(false, "Crazy Train", "Ozzy Osborne", true),
     Song(false, "Going to California", "Led Zeppelin", true),
     Song(false, "Eyes Without a Face", "Billy Idol", true),
@@ -95,7 +96,7 @@ fun SongList(newNav: NavController) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-                songArray.forEach {
+                songArray.forEachIndexed { index, it ->
                     var color = AlgoOrange
                     if (it.locked) {
                         color = Color(0xFFC77240)
@@ -109,7 +110,7 @@ fun SongList(newNav: NavController) {
                                 .height(150.dp)
                                 .padding(20.dp, 20.dp)
                                 .clickable(enabled = !it.locked) {
-                                    newNav.navigate("practiceScreen") },
+                                    newNav.navigate("practiceScreen/$index") },
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(imageVector = Icons.Default.Stars,

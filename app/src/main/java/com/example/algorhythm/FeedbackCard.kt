@@ -54,14 +54,16 @@ fun feedbackLine(score: Int): String = when {
 //PLACEHOLDER: random score until real note (mic) and technique (camera) checks exist
 fun placeholderScore(): Int = (40..100).random()
 
-//"Your Score" card shown when the song ends (matches the Feedback slide)
+//"Your Score" card shown when a song or chord practice ends (matches the Feedback slide)
 @Composable
 fun FeedbackCard(
     notesScore: Int,
     techniqueScore: Int,
     onBackHome: () -> Unit,
     onRestart: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    backLabel: String = "Back to Home",
+    restartLabel: String = "Restart Song"
 ) {
     Column(
         modifier = modifier
@@ -95,7 +97,7 @@ fun FeedbackCard(
                 contentPadding = PaddingValues(horizontal = 4.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = AlgoOrange)
             ) {
-                Text("Back to Home", fontSize = 20.sp, fontFamily = JockeyOne, color = Color.White)
+                Text(backLabel, fontSize = 20.sp, fontFamily = JockeyOne, color = Color.White)
             }
             Button(
                 onClick = onRestart,
@@ -103,7 +105,7 @@ fun FeedbackCard(
                 contentPadding = PaddingValues(horizontal = 4.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = AlgoLightPurple)
             ) {
-                Text("Restart Song", fontSize = 20.sp, fontFamily = JockeyOne, color = AlgoPurple)
+                Text(restartLabel, fontSize = 20.sp, fontFamily = JockeyOne, color = AlgoPurple)
             }
         }
     }
