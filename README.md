@@ -132,6 +132,4 @@ All app code is in `app/src/main/java/com/example/algorhythm/`.
 
 - **Fonts:** Irish Grover, Jockey One and Paytone One from [Google Fonts](https://fonts.google.com) (open-source font licenses).
 - **Libraries:** Jetpack Compose, Material 3, Material Icons Extended, Navigation Compose, and CameraX (Android Jetpack).
-- **Chord chart images** (`res/drawable/*_chord.png`): TODO (team): credit where these came from.
-- **Fret spacing formula:** standard 12-tone equal temperament fret placement (see the "Fret" article on Wikipedia).
 - **AI assistance:** parts of the camera neck-guide tracking, overlay, feedback card and chord-practice flow were developed with help from Anthropic's Claude, then tested and adjusted by the team.
