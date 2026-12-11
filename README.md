@@ -8,7 +8,7 @@ Built for CISC482 (Fall 2026, University of Delaware) by **Kacey Dove, Amanda Sm
 
 ---
 
-## The three core tasks
+## Our Three Primary Tasks
 
 | # | Task | Where in the app |
 |---|------|------------------|
@@ -20,7 +20,7 @@ Both chord practice and songs end with a **feedback card** (notes + technique sc
 
 ---
 
-## How to run it
+## How to Run Algo-Rhythm
 
 ### Requirements
 - **Android Studio** (latest stable; the project uses Android Gradle Plugin 9.4 and Gradle 9.6, which Android Studio downloads for you)
@@ -37,19 +37,19 @@ Both chord practice and songs end with a **feedback card** (notes + technique sc
 4. Pick a device or emulator and press **Run ▶**.
 5. When asked, **allow camera access**.
 
-### Using the emulator's camera
+### Using the Emulator's Camera
 The emulator can use your computer's webcam as the phone's front camera:
 - **Device Manager → ⋮ next to your emulator → Edit → Additional settings → Front camera → `webcam0`**, then **Cold Boot** the emulator.
 - On a Mac, if it picks your iPhone instead of the built-in camera, turn off **Continuity Camera** on the iPhone (Settings → General → AirPlay & Continuity).
 
-### Tips for good tracking
+### Tips for Good Tracking
 - Good lighting and a plain background behind the guitar.
 - Keep the **headstock, nut and first 3 frets** in view.
 - Start with the neck roughly on top of the on-screen guide. The status pill turns **green** ("Locked on") when it's tracking.
 
 ---
 
-## Project structure
+## Project Structure
 
 All app code is in `app/src/main/java/com/example/algorhythm/`.
 
@@ -73,7 +73,7 @@ All app code is in `app/src/main/java/com/example/algorhythm/`.
 | `BackButton.kt` | Shared back button |
 | `ui/theme/` | Colors, fonts, typography |
 
-### How the camera tracking works (short version)
+### How the Camera Tracking Works
 1. Every ~120 ms a frame from the front camera is shrunk to a small grayscale image.
 2. The tracker searches near the on-screen guide for the neck's two long **edges**, the bright **fret wires**, and the **nut**.
 3. Fret positions come from the standard fret-spacing formula, `distance to fret n = scale × (1 − 2^(−n/12))`, matched to the visible wires and anchored on the nut (frets alone look the same shifted by one fret).
@@ -82,9 +82,9 @@ All app code is in `app/src/main/java/com/example/algorhythm/`.
 
 ---
 
-## Design evolution
+## Design Evolution
 
-**Sketches & storyboards → paper prototype → mid-fi Figma → Android app**
+**Sketches & Storyboards → paper prototype → mid-fi Figma → Android app**
 
 - **Pitch / sketches:** an app that watches you play through the camera (and eventually the mic), shows chord charts and finger placement, and teaches songs.
 - **Mid-fi (Figma):** home screen, song library, song start card, step-by-step "Play X" screens over a guitar neck with a chord chart, feedback screen with score rings, and a chord library split into major/minor chords.
@@ -95,29 +95,27 @@ All app code is in `app/src/main/java/com/example/algorhythm/`.
   - Finger dots got bigger, numbered to match the chord chart, with a pulsing halo, plus **X / O** markers for muted/open strings.
   - Back buttons added on every screen; chord practice got the same countdown → play → feedback flow as songs.
 
-> TODO (team): add links to sketches/storyboards, paper prototype photos, the Figma file, critique notes, and the final video.
-
 ---
 
-## Design principles applied
+## Applied Design Principles
 
 - **Feedback:** status pill changes from "Line up your guitar" to a green "✓ Locked on"; countdown before playing; progress bar; score card at the end.
-- **Natural mapping:** finger dots are drawn directly on the user's own fretboard instead of an abstract diagram, and numbered the same way as the chord chart.
+- **Natural Mapping:** finger dots are drawn directly on the user's own fretboard instead of an abstract diagram, and numbered the same way as the chord chart.
 - **Consistency:** the same purple/orange palette, fonts (Irish Grover / Jockey One), cards and button styles everywhere; "Play X"/"Hold X" and the chord chart sit in the same spots on song and chord screens.
-- **Visibility & contrast:** large orange dots with a white ring stand out on a dark fretboard; the guide outline is subtle so the dots are the focus.
-- **Constraints / error prevention:** songs that aren't ready are shown as locked; the guide only locks after two checks agree, so it doesn't jump to the wrong object.
-- **Proximity / layout:** instructions and the chart are grouped at the top, leaving the lower part of the screen clear for the guitar.
+- **Visibility & Contrast:** large orange dots with a white ring stand out on a dark fretboard; the guide outline is subtle so the dots are the focus.
+- **Constraints / Error Prevention:** songs that aren't ready are shown as locked; the guide only locks after two checks agree, so it doesn't jump to the wrong object.
+- **Proximity / Layout:** instructions and the chart are grouped at the top, leaving the lower part of the screen clear for the guitar.
 
 ---
 
-## Known limitations
+## Known Limitations
 
 - **Scores are placeholders.** The feedback card shows random scores for now; real scoring (checking fingers on the camera and notes with the microphone) is future work.
 - Tracking expects a right-handed player facing the front camera, with decent lighting.
 
 ---
 
-## Team contributions
+## Team Contributions
 
 | Member | GitHub | Main contributions |
 |--------|--------|--------------------|
@@ -128,7 +126,7 @@ All app code is in `app/src/main/java/com/example/algorhythm/`.
 
 ---
 
-## Sources, assets and credits
+## Sources, Assets, and Credits
 
 - **Fonts:** Irish Grover, Jockey One and Paytone One from [Google Fonts](https://fonts.google.com) (open-source font licenses).
 - **Libraries:** Jetpack Compose, Material 3, Material Icons Extended, Navigation Compose, and CameraX (Android Jetpack).
